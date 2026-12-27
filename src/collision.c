@@ -9,8 +9,8 @@ static void sortByCheckpoint(actor_t** actorList, int actorCount, u8* cpoiStartI
 {
     int i = 0;
     int j = 0;
-    int idx = 0;
-				int checkpointId = 0;
+	int idx = 0;
+	int checkpointId = 0;
     for (i = 0; i < actorCount - 1; i++)
     {
         actor_t* tempActor;
@@ -81,13 +81,13 @@ static inline void collide(actor_t* actorA, actor_t* actorB)
 static void collideActiveActiveFast(const col_list_t* colList, u8* cpoiStartIndices, int nrCheckpoints)
 {
     int i = 0;
-				int j = 0;
+	int j = 0;
     actor_t* actorA;
     int checkpointId = 0;
     int startCpoi = 0;
-				int endCpoi = 0;
+	int endCpoi = 0;
     int startIdx = 0;
-				int endIdx = 0;
+	int endIdx = 0;
 
     for (i = 0; i < colList->activeCount; i++)
     {
@@ -135,12 +135,15 @@ static void collideActiveActive(const col_list_t* colList)
 
 static void collideActivePassiveFast(const col_list_t* colList, u8* cpoiStartIndices, int nrCheckpoints)
 {
-    int i, j;
+    int i = 0;
+				int j = 0;
     actor_t* actorA;
     actor_t* actorA2;
-    int checkpointId;
-    int startCpoi, endCpoi;
-    int startIdx, endIdx;
+    int checkpointId = 0;
+    int startCpoi = 0;
+				int endCpoi = 0;
+    int startIdx = 0;
+				int endIdx = 0;
     for (i = 0; i < colList->activeCount; i++)
     {
         actorA = colList->activeList[i];
