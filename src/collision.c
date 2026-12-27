@@ -7,8 +7,9 @@ extern u8 col_sCpoiStartIndicesPassive[128];
 
 static void sortByCheckpoint(actor_t** actorList, int actorCount, u8* cpoiStartIndices, int nrCheckpoints)
 {
-    int i, j;
-    int idx;
+    int i = 0;
+    int j = 0;
+    int idx = 0;
     for (i = 0; i < actorCount - 1; i++)
     {
         actor_t* tempActor;
@@ -41,7 +42,8 @@ static void sortByCheckpoint(actor_t** actorList, int actorCount, u8* cpoiStartI
 
 static inline bool32 somethingField38(actor_t* actorA, actor_t* actorB)
 {
-    int tmp = actorA->field_38;
+    int tmp = 0;
+    tmp = actorA->field_38;
     if ((tmp | actorB->field_38) > 1)
         return FALSE;
     return TRUE;
@@ -49,7 +51,7 @@ static inline bool32 somethingField38(actor_t* actorA, actor_t* actorB)
 
 static inline void collide(actor_t* actorA, actor_t* actorB)
 {
-    int size;
+    int size = 0;
 
     if (actorA == actorB)
         return;
