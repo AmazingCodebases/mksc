@@ -9,8 +9,8 @@ static void sortByCheckpoint(actor_t** actorList, int actorCount, u8* cpoiStartI
 {
     int i = 0;
     int j = 0;
-	int idx = 0;
-	int checkpointId = 0;
+    int idx = 0;
+				int checkpointId = 0;
     for (i = 0; i < actorCount - 1; i++)
     {
         actor_t* tempActor;
@@ -81,13 +81,13 @@ static inline void collide(actor_t* actorA, actor_t* actorB)
 static void collideActiveActiveFast(const col_list_t* colList, u8* cpoiStartIndices, int nrCheckpoints)
 {
     int i = 0;
-	int j = 0;
+				int j = 0;
     actor_t* actorA;
     int checkpointId = 0;
     int startCpoi = 0;
-	int endCpoi = 0;
+				int endCpoi = 0;
     int startIdx = 0;
-	int endIdx = 0;
+				int endIdx = 0;
 
     for (i = 0; i < colList->activeCount; i++)
     {
@@ -180,7 +180,8 @@ static void collideActivePassiveFast(const col_list_t* colList, u8* cpoiStartInd
 
 static void collideActivePassive(const col_list_t* colList)
 {
-    int i, j;
+    int i = 0;
+				int j = 0;
     actor_t* actorA;
     for (i = 0; i < colList->activeCount; i++)
     {
@@ -192,7 +193,8 @@ static void collideActivePassive(const col_list_t* colList)
 
 bool32 col_addActive(col_list_t* colList, actor_t* actor)
 {
-    int count = colList->activeCount;
+    int count = 0;
+				count = colList->activeCount;
     if (count == 24)
         return FALSE;
     colList->activeList[count++] = actor;
@@ -202,7 +204,8 @@ bool32 col_addActive(col_list_t* colList, actor_t* actor)
 
 bool32 col_addPassive(col_list_t* colList, actor_t* actor)
 {
-    int count = colList->passiveCount;
+    int count = 0;
+	count = colList->passiveCount;
     if (count == 64)
         return FALSE;
     colList->passiveList[count++] = actor;
@@ -218,7 +221,8 @@ void col_clearLists(col_list_t* colList)
 
 void col_collide(col_list_t* colList)
 {
-    int nrCheckpoints = gSceneState.raceState.nrCheckpoints;
+    int nrCheckpoints = 0;
+				nrCheckpoints = gSceneState.raceState.nrCheckpoints;
     if (!(gSceneState.raceState.curRaceStateUnknown & RACE_CUR_RACE_STATE_UNKNOWN_MG_MODE))
     {
         sortByCheckpoint(colList->activeList, colList->activeCount, col_sCpoiStartIndicesActive, nrCheckpoints);
